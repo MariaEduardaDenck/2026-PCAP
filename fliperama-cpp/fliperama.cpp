@@ -49,6 +49,30 @@ string ler_texto(string mensagem) {
     return texto;
 }
 
+void cadastrar(vector<string> apelidos, vector<int> partidas) {
+    string novo;
+
+    titulo("NOVO JOGADOR");
+    novo = ler_texto("Apelido (sem espacos)");
+
+    apelidos.push_back(novo);
+    partidas.push_back(0);
+    cout << "Jogador " << novo << " cadastrado." << endl;
+}
+
+void listar(vector<string> &apelidos, vector<int> &partidas) {
+    int i, qtd = apelidos.size();
+
+    titulo("JOGADORES CADASTRADOS");
+    if (qtd == 0) {
+        cout << "Nenhum jogador cadastrado ainda." << endl;
+    }
+    for (i = 0; i < qtd; i++) {
+        cout << apelidos[i] << " | " << partidas[i] << " partidas" << endl;
+    }
+}
+
+
 
 int buscar(vector<string> &apelidos, string procurado) {
     int i, qtd = apelidos.size();
@@ -70,6 +94,20 @@ void salvar(vector<string> &apelidos, vector<int> &partidas) {
     }
 }
 
+void mostrar_menu() {
+    linha();
+    cout << "  FLIPERAMA DO " << DONO << endl;
+    linha();
+    cout << "[1] Adivinhe o Numero" << endl;
+    cout << "[2] Cadastrar Jogador" << endl;
+    cout << "[3] Listar Jogadores" << endl;
+    cout << "[0] Sair" << endl;
+    linha();
+}
+
+int main() {
+    vector<string> ape
+}
 void carregar(vector<string> &apelidos, vector<int> &partidas) {
     ifstream arquivo(ARQUIVO);
     string apelido;
@@ -80,28 +118,6 @@ void carregar(vector<string> &apelidos, vector<int> &partidas) {
         arquivo.ignore();
         apelidos.push_back(apelido);
         partidas.push_back(n);
-    }
-}
-void cadastrar(vector<string> apelidos, vector<int> partidas) {
-    string novo;
-
-    titulo("NOVO JOGADOR");
-    novo = ler_texto("Apelido (sem espacos)");
-
-    apelidos.push_back(novo);
-    partidas.push_back(0);
-    cout << "Jogador " << novo << " cadastrado." << endl;
-}
-
-void listar(vector<string> &apelidos, vector<int> &partidas) {
-    int i, qtd = apelidos.size();
-
-    titulo("JOGADORES CADASTRADOS");
-    if (qtd == 0) {
-        cout << "Nenhum jogador cadastrado ainda." << endl;
-    }
-    for (i = 0; i < qtd; i++) {
-        cout << apelidos[i] << " | " << partidas[i] << " partidas" << endl;
     }
 }
 
@@ -136,16 +152,6 @@ void jogar_adivinhe(vector<string> &apelidos, vector<int> &partidas) {
     partidas[pos] = partidas[pos] + 1;
 }
 
-void mostrar_menu() {
-    linha();
-    cout << "  FLIPERAMA DO " << DONO << endl;
-    linha();
-    cout << "[1] Adivinhe o Numero" << endl;
-    cout << "[2] Cadastrar Jogador" << endl;
-    cout << "[3] Listar Jogadores" << endl;
-    cout << "[0] Sair" << endl;
-    linha();
-}
 
 int main() {
     vector<string> apelidos;

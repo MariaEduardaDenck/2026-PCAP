@@ -3,6 +3,9 @@ prog-c/*
 fliperama-c/*
 !fliperama-c/*.md
 prog-cpp/*
-!prog-cpp/*.cppfliperama-cpp/fliperama
+!prog-cpp/*.cpp
+fliperama-cpp/*
+!fliperama-cpp/*.cpp
+!fliperama-cpp/*.md
 *.class
-fliperama-cpp/fliperama
+
