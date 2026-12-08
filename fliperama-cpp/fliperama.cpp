@@ -106,7 +106,9 @@ void mostrar_menu() {
 }
 
 int main() {
-    vector<string> ape
+    vector<string> apelidos;
+    vector<int> partidas;
+    int opcao();
 }
 void carregar(vector<string> &apelidos, vector<int> &partidas) {
     ifstream arquivo(ARQUIVO);
